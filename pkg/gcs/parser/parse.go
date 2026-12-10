@@ -23,9 +23,9 @@ func (p *Parser) Parse() (*info.ActionList, ast.Node, error) {
 	}
 
 	// sanity checks
-	if len(p.charOrder) > 4 {
-		p.res.Errors = append(p.res.Errors, fmt.Errorf("config contains a total of %v characters; cannot exceed 4", len(p.charOrder)))
-	}
+	// if len(p.charOrder) > 4 {
+	// 	p.res.Errors = append(p.res.Errors, fmt.Errorf("config contains a total of %v characters; cannot exceed 4", len(p.charOrder)))
+	// }
 
 	if p.res.InitialChar == keys.NoChar {
 		p.res.Errors = append(p.res.Errors, errors.New("config does not contain active char"))
