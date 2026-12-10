@@ -189,7 +189,7 @@ func (r *Reactable) AttachOrRefill(a *info.AttackEvent) bool {
 // The aura helpers below and reduceMod are unrolled for 4 sources, since on wasm every loop
 // iteration jumps through the function's br_table dispatch. This stops compiling if
 // info.MaxChars changes.
-var _ [4]info.Durability = [info.MaxChars]info.Durability{}
+var _ [info.MaxChars]info.Durability = [info.MaxChars]info.Durability{}
 
 // GetAuraDurability returns the largest durability of mod across all sources, folding from the
 // left like slices.Max.

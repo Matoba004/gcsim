@@ -8,7 +8,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/keys"
 )
 
-const MaxChars = 4
+const MaxChars = 100
 
 type CharacterProfile struct {
 	Base           CharacterBase               `json:"base"`

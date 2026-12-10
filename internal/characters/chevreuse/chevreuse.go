@@ -9,7 +9,9 @@ import (
 )
 
 func (c *char) Init() error {
-	c.c6StackCounts = [4]int{0, 0, 0, 0}
+	for i := range info.MaxChars {
+		c.c6StackCounts[i] = 0
+	}
 
 	// setup overcharged ball
 	c.overchargedBallEventSub()
@@ -34,7 +36,7 @@ type char struct {
 	overChargedBall bool
 	c4ShotsLeft     int
 	c6HealQueued    bool
-	c6StackCounts   [4]int
+	c6StackCounts   [info.MaxChars]int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {

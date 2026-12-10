@@ -144,6 +144,9 @@ func (r *Reactable) calcStellarSwirlDmg(target info.Target, ai info.AttackInfo, 
 	})
 
 	for i := range contributions {
+		if i > 3 {
+			continue
+		}
 		contr := &contributions[i]
 		r.core.Combat.Log.NewEvent(fmt.Sprint("stellar swirl contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
 			Write("target", target.Key()).

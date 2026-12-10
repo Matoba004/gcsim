@@ -212,6 +212,9 @@ func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core 
 	})
 
 	for i := range contributions {
+		if i > 3 {
+			continue
+		}
 		contr := &contributions[i]
 		core.Combat.Log.NewEvent(fmt.Sprint("lunarcrystallize contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
 			Write("target", target.Key()).

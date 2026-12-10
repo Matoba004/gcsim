@@ -43,7 +43,7 @@ func (c *char) a1Conversion() attributes.Element {
 	if len(c.partyPHECTypesUnique) == 0 {
 		return attributes.Anemo
 	}
-	chance := a1ConversionChance[len(c.partyPHECTypesUnique)]
+	chance := a1ConversionChance[min(len(c.partyPHECTypesUnique), 3)]
 	chance += c.c1()
 	if c.Core.Rand.Float64() > chance {
 		return attributes.Anemo
